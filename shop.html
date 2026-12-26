@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>খুফিয়া: ঢাকা আন্ডারওয়ার্ল্ড — প্রিমিয়াম কালেক্টরস এডিশন</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #15151d;
+      --gold: #d4af37;
+      --red: #e63946;
+      --text: #f1f1f5;
+      --muted: #a1a1b5;
+      --green: #2ec4b6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+    .container { max-width: 560px; margin: 0 auto; padding: 20px; }
+    .badge { display: inline-block; background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid var(--gold); padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-bottom: 12px; }
+    h1 { font-size: 30px; line-height: 1.25; margin-bottom: 12px; }
+    h1 span { color: var(--gold); }
+    .subtitle { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+    .cta-btn { display: block; width: 100%; background: var(--gold); color: #000; text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 18px; text-decoration: none; border: none; cursor: pointer; }
+    .section { background: var(--card); border: 1px solid #262633; border-radius: 14px; padding: 18px; margin-top: 20px; }
+    .section h2 { font-size: 20px; margin-bottom: 10px; color: var(--gold); }
+    .feature-list { list-style: none; }
+    .feature-list li { padding: 6px 0; border-bottom: 1px solid #23232f; font-size: 15px; }
+    .feature-list li:last-child { border-bottom: none; }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .mode-box { background: #1d1d29; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; }
+    .mode-box strong { display: block; color: var(--gold); }
+    .price-box { text-align: center; padding: 15px; background: linear-gradient(135deg, #1b1710, #15151d); border: 1px solid var(--gold); border-radius: 12px; margin-top: 15px; }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 16px; }
+    .new-price { font-size: 32px; font-weight: 700; color: var(--gold); }
+    label { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+    input, textarea, select { width: 100%; padding: 11px; margin-top: 5px; border-radius: 8px; border: 1px solid #323244; background: #0f0f16; color: #fff; font-size: 15px; }
+    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .pay-card { border: 1px solid #323244; padding: 10px; border-radius: 8px; cursor: pointer; text-align: center; font-size: 14px; }
+    .pay-card.active { border-color: var(--gold); background: rgba(212,175,55,0.12); color: var(--gold); }
+    .total-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 12px; background: #0f0f16; border-radius: 8px; font-size: 17px; font-weight: 700; }
+    .total-bar span:last-child { color: var(--green); }
+    .note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    #successMsg { display: none; background: rgba(46,196,182,0.15); border: 1px solid var(--green); color: #fff; padding: 14px; border-radius: 10px; margin-top: 15px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">১ম ব্যাচ: মাত্র ১০০ কপি | লিমিটেড এডিশন</span>
+    <h1>ফোন ছাড়া আড্ডা, <span>আসল থ্রিল।</span></h1>
+    <p class="subtitle">ছোটবেলার চোর-পুলিশ খেলা ফিরছে নতুন রূপে। <strong>খুফিয়া: ঢাকা আন্ডারওয়ার্ল্ড</strong> — ২৭টি ইউনিক কার্ড ও বাংলা স্টুডিও ভয়েস ন্যারেটরসহ প্রিমিয়াম কালেক্টরস বক্স।</p>
+    <a href="#order" class="cta-btn">এখনই অর্ডার করুন (ফ্রি ডেলিভারি অফার)</a>
+
+    <div class="section">
+      <h2>কেন এটি সাধারণ কার্ড গেম নয়?</h2>
+      <ul class="feature-list">
+        <li>✅ ৩৫০–৪০০ GSM ভেলভেট ম্যাট ফিনিশ লাক্সারি কার্ড (২৭টি ইউনিক চরিত্র)</li>
+        <li>✅ মেটালিক QR ট্রাস্ট কার্ড — কোনো অ্যাপ ডাউনলোড বা লগইন ছাড়াই বাংলা ভয়েস ন্যারেটর</li>
+        <li>✅ অফলাইনেও (Airplane Mode) কাজ করে, ১০০% নিরাপদ</li>
+        <li>✅ ৩ জন থেকে ২৭ জন পর্যন্ত একসাথে খেলার সুবিধা</li>
+      </ul>
+      <div class="modes">
+        <div class="mode-box"><strong>৩–৬ জন</strong>কফি-টেবিল মিনি মোড</div>
+        <div class="mode-box"><strong>৭–১০ জন</strong>ক্লাসিক মোড</div>
+        <div class="mode-box"><strong>১১–১৬ জন</strong>পার্টি মোড</div>
+        <div class="mode-box"><strong>১৭–২৭ জন</strong>তাণ্ডব মোড</div>
+      </div>
+    </div>
+
+    <div class="section" id="order">
+      <h2>অর্ডার কনফার্ম করুন</h2>
+      <div class="price-box">
+        <div class="old-price">রেগুলার মূল্য: ৳৮৯০ + ডেলিভারি</div>
+        <div class="new-price">৳৮৪০</div>
+        <div style="font-size:13px; color:var(--green);">bKash/Nagad অগ্রিম পেমেন্টে ৳৫০ ছাড় + সম্পূর্ণ ফ্রি ডেলিভারি!</div>
+      </div>
+
+      <form id="orderForm">
+        <label>আপনার নাম</label>
+        <input type="text" id="name" required placeholder="যেমন: তানভীর আহমেদ">
+
+        <label>মোবাইল নম্বর</label>
+        <input type="tel" id="phone" required placeholder="01XXXXXXXXX">
+
+        <label>সম্পূর্ণ ঠিকানা (এলাকা ও শহরসহ)</label>
+        <textarea id="address" rows="2" required placeholder="যেমন: বাড়ি ১২, রোড ৪, ধানমন্ডি, ঢাকা"></textarea>
+
+        <label>পরিমাণ</label>
+        <select id="qty">
+          <option value="1">১টি বক্স</option>
+          <option value="2">২টি বক্স</option>
+          <option value="3">৩টি বক্স</option>
+        </select>
+
+        <label>পেমেন্ট মেথড বেছে নিন</label>
+        <div class="pay-options">
+          <div class="pay-card active" data-method="prepaid">
+            <strong>bKash / Nagad অগ্রিম</strong><br>৳৫০ ছাড় + ফ্রি ডেলিভারি
+          </div>
+          <div class="pay-card" data-method="cod">
+            <strong>ক্যাশ অন ডেলিভারি</strong><br>+৳৭০ ডেলিভারি চার্জ
+          </div>
+        </div>
+
+        <div id="trxBox">
+          <label>bKash/Nagad Send Money নম্বর: <strong style="color:var(--gold);">01XXXXXXXXX</strong></label>
+          <input type="text" id="trxId" placeholder="পেমেন্টের Transaction ID (TrxID) লিখুন">
+        </div>
+
+        <div class="total-bar">
+          <span>মোট প্রদেয়:</span>
+          <span id="totalPrice">৳৮৪০</span>
+        </div>
+
+        <button type="submit" class="cta-btn" style="margin-top:15px;">অর্ডার সম্পন্ন করুন</button>
+        <p class="note">* অর্ডার করার ২৪ ঘণ্টার মধ্যে কুরিয়ার কনফার্মেশন মেসেজ পাবেন।</p>
+      </form>
+
+      <div id="successMsg">
+        <strong>আপনার অর্ডারটি গৃহীত হয়েছে!</strong><br>
+        আমাদের টিম দ্রুত আপনার নম্বরে যোগাযোগ করে ডেলিভারি কনফার্ম করবে।
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let paymentMethod = 'prepaid';
+    const basePrice = 890;
+    const qtyEl = document.getElementById('qty');
+    const totalEl = document.getElementById('totalPrice');
+    const trxBox = document.getElementById('trxBox');
+    const payCards = document.querySelectorAll('.pay-card');
+
+    function updateTotal() {
+      const qty = parseInt(qtyEl.value);
+      let total = 0;
+      if (paymentMethod === 'prepaid') {
+        total = (basePrice - 50) * qty;
+        trxBox.style.display = 'block';
+      } else {
+        total = (basePrice * qty) + 70;
+        trxBox.style.display = 'none';
+      }
+      totalEl.textContent = '৳' + total;
+    }
+
+    payCards.forEach(card => {
+      card.addEventListener('click', () => {
+        payCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        paymentMethod = card.dataset.method;
+        updateTotal();
+      });
+    });
+
+    qtyEl.addEventListener('change', updateTotal);
+    updateTotal();
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      // এখানে পরে Google Sheets Web App URL যুক্ত করা হবে
+      document.getElementById('orderForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
