@@ -10,7 +10,6 @@
       --bg: #0b0b0f;
       --card: #15151d;
       --gold: #d4af37;
-      --red: #e63946;
       --text: #f1f1f5;
       --muted: #a1a1b5;
       --green: #2ec4b6;
@@ -68,12 +67,19 @@
       </div>
     </div>
 
+    <div class="section" id="voice-demo">
+      <h2>১০ সেকেন্ডে শুনে নিন বাংলা ন্যারেটর</h2>
+      <p class="note">কোনো অ্যাপ ছাড়াই ব্রাউজারে কীভাবে রাতের ঘোষণা বাজে, তা এক ক্লিকে চেক করুন।</p>
+      <button type="button" class="cta-btn" id="trialBtn" style="margin-top:10px;">▶ লাইভ ভয়েস ট্রায়াল চালান</button>
+      <p class="note" id="trialStatus">স্ট্যাটাস: প্রস্তুত</p>
+    </div>
+
     <div class="section" id="order">
       <h2>অর্ডার কনফার্ম করুন</h2>
       <div class="price-box">
         <div class="old-price">রেগুলার মূল্য: ৳৮৯০ + ডেলিভারি</div>
         <div class="new-price">৳৮৪০</div>
-        <div style="font-size:13px; color:var(--green);">bKash/Nagad অগ্রিম পেমেন্টে ৳৫০ ছাড় + সম্পূর্ণ ফ্রি ডেলিভারি!</div>
+        <div style="font-size:13px; color:var(--green);">bKash / Nagad / Rocket অগ্রিম পেমেন্টে ৳৫০ ছাড় + সম্পূর্ণ ফ্রি ডেলিভারি!</div>
       </div>
 
       <form id="orderForm">
@@ -96,7 +102,7 @@
         <label>পেমেন্ট মেথড বেছে নিন</label>
         <div class="pay-options">
           <div class="pay-card active" data-method="prepaid">
-            <strong>bKash / Nagad অগ্রিম</strong><br>৳৫০ ছাড় + ফ্রি ডেলিভারি
+            <strong>অগ্রিম পেমেন্ট</strong><br>৳৫০ ছাড় + ফ্রি ডেলিভারি
           </div>
           <div class="pay-card" data-method="cod">
             <strong>ক্যাশ অন ডেলিভারি</strong><br>+৳৭০ ডেলিভারি চার্জ
@@ -104,7 +110,7 @@
         </div>
 
         <div id="trxBox">
-          <label>bKash/Nagad Send Money নম্বর: <strong style="color:var(--gold);">01XXXXXXXXX</strong></label>
+          <label>bKash / Nagad / Rocket নম্বর: <strong style="color:var(--gold);">01795025062</strong></label>
           <input type="text" id="trxId" placeholder="পেমেন্টের Transaction ID (TrxID) লিখুন">
         </div>
 
@@ -125,6 +131,8 @@
   </div>
 
   <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySo_CMhBnEKLmGDTs5jfWmZEYz7MuWzgB17k8n_IyNOrG4ALjzi-16X9JCk0B6UQ3f_A/exec';
+
     let paymentMethod = 'prepaid';
     const basePrice = 890;
     const qtyEl = document.getElementById('qty');
@@ -133,15 +141,11 @@
     const payCards = document.querySelectorAll('.pay-card');
 
     function updateTotal() {
-      const qty = parseInt(qtyEl.value);
-      let total = 0;
-      if (paymentMethod === 'prepaid') {
-        total = (basePrice - 50) * qty;
-        trxBox.style.display = 'block';
-      } else {
-        total = (basePrice * qty) + 70;
-        trxBox.style.display = 'none';
-      }
+      const qty = parseInt(qtyEl.value, 10);
+      const total = paymentMethod === 'prepaid'
+        ? (basePrice - 50) * qty
+        : (basePrice * qty) + 70;
+      trxBox.style.display = paymentMethod === 'prepaid' ? 'block' : 'none';
       totalEl.textContent = '৳' + total;
     }
 
@@ -156,8 +160,6 @@
 
     qtyEl.addEventListener('change', updateTotal);
     updateTotal();
-
-        const GOOGLE_SCRIPT_URL = 'YOUR_WEB_APP_URL';
 
     document.getElementById('orderForm').addEventListener('submit', function(e) {
       e.preventDefault();
@@ -191,9 +193,29 @@
         alert('সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।');
       });
     });
-      // https://script.google.com/macros/s/AKfycbySo_CMhBnEKLmGDTs5jfWmZEYz7MuWzgB17k8n_IyNOrG4ALjzi-16X9JCk0B6UQ3f_A/exec
-      document.getElementById('orderForm').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'block';
+
+    const trialBtn = document.getElementById('trialBtn');
+    const trialStatus = document.getElementById('trialStatus');
+    let trialAudio = null;
+
+    trialBtn.addEventListener('click', () => {
+      if (trialAudio && !trialAudio.paused) {
+        trialAudio.pause();
+        trialBtn.textContent = '▶ লাইভ ভয়েস ট্রায়াল চালান';
+        trialStatus.textContent = 'স্ট্যাটাস: পজ করা হয়েছে';
+        return;
+      }
+      trialAudio = new Audio('trial.mp3');
+      trialStatus.textContent = 'স্ট্যাটাস: চলছে...';
+      trialBtn.textContent = '⏸ থামান';
+      trialAudio.play().catch(() => {
+        trialStatus.textContent = 'স্ট্যাটাস: trial.mp3 পাওয়া যায়নি — রিপোজিটরিতে ফাইল নাম যাচাই করুন।';
+        trialBtn.textContent = '▶ লাইভ ভয়েস ট্রায়াল চালান';
+      });
+      trialAudio.onended = () => {
+        trialBtn.textContent = '▶ লাইভ ভয়েস ট্রায়াল চালান';
+        trialStatus.textContent = 'স্ট্যাটাস: সম্পন্ন';
+      };
     });
   </script>
 </body>
